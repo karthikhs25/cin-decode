@@ -92,6 +92,54 @@ test('empty input, keyboard navigation, guide, theme, privacy and reload', async
   await page.keyboard.press('Escape')
   await expect(footer.getByRole('button', { name: 'Privacy' })).toBeFocused()
 })
+test('the inline guide stays still when the cursor crosses the gap from L to PLC', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 780, height: 728 })
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  const guide = page.getByRole('region', { name: 'Format examples' })
+  const listing = guide.getByRole('button', { name: /^L Listing status/ })
+  const company = guide.getByRole('button', { name: /^PLC Company type/ })
+  const layout = () =>
+    guide.evaluate((el) => ({
+      top: el.getBoundingClientRect().top,
+      height: el.getBoundingClientRect().height,
+      scroll: window.scrollY,
+      pageHeight: document.documentElement.scrollHeight,
+    }))
+  const baseline = await layout()
+  const first = await listing.boundingBox()
+  const last = await company.boundingBox()
+  const start = guide.getByText('Position 1', { exact: true })
+  await page.mouse.move(first!.x + first!.width / 2, first!.y + 20)
+  await expect(start).toBeVisible()
+  expect(await layout()).toEqual(baseline)
+  // Pause in the horizontal gap between rows, as in a diagonal pointer sweep.
+  await page.mouse.move(first!.x + first!.width, (first!.y + first!.height + last!.y) / 2)
+  await expect(start).toBeVisible()
+  expect(await layout()).toEqual(baseline)
+  await page.mouse.move(last!.x + last!.width / 2, last!.y + 20)
+  await expect(guide.getByText('Positions 13–15')).toBeVisible()
+  expect(await layout()).toEqual(baseline)
+  await page.mouse.move(1, 1)
+  await expect(guide.getByText('Positions 13–15')).not.toBeVisible()
+  expect(await layout()).toEqual(baseline)
+})
+test('the format dialog keeps its position when explanations wrap', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 })
+  await page.getByRole('navigation').getByRole('button', { name: 'Format guide' }).click()
+  const dialog = page.getByRole('dialog')
+  const baseline = await dialog.boundingBox()
+  for (const [label, position] of [
+    ['L Listing status', 'Position 1'],
+    ['PLC Company type', 'Positions 13–15'],
+    ['MH State', 'Positions 7–8'],
+  ] as const) {
+    await dialog.getByRole('button', { name: new RegExp('^' + label) }).hover()
+    await expect(dialog.getByText(position, { exact: true })).toBeVisible()
+    expect(await dialog.boundingBox()).toEqual(baseline)
+  }
+})
 test('single valid, single invalid, pasted HTML, stale results and explicit correction', async ({
   page,
 }) => {

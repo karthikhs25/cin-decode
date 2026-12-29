@@ -30,6 +30,10 @@ The initial alternatives were synchronous parsing, a worker and time-budgeted ba
 | Try `AAA12345`                                       | A permissive separator capture could suggest discarding a digit. Exclude letters and numbers from replacement suggestions. Regression tests include a full-width digit.                                                                                                                                        |
 | Query segment and summary button names in jsdom      | Adjacent inline spans were announced as joined text in the test environment. Give those controls explicit accessible names with spaces and test their meaning.                                                                                                                                                 |
 
+## Format guide stability
+
+With the page scrolled to the bottom at 780 × 728, moving from L to PLC used to add and remove 56.5 px of height as the cursor crossed the gap. A centered dialog also moved when the new text wrapped. The explanation now reserves the height of its longest wrapped message. Leaving a segment keeps the last preview until the pointer reaches another segment or exits the group. Playwright checks the guide position, page height, scroll offset and mobile dialog bounds.
+
 ## Assessment provenance
 
 Codex assisted with source research, interface design, implementation, tests, browser inspection and documentation. Rules supplied by the assessment and local policy choices are distinguished from evidence in the research notes. The request, subsequent steering and tool outputs remain in the real conversation. The repository has a reserved `ai-chats/` directory. Only genuine chat exports belong there.

@@ -24,10 +24,10 @@ Use `--with-deps` when installing Chromium on a fresh Linux CI runner. The Playw
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | ESLint and strict TypeScript     | Passed                                                                                                                                     |
 | Vitest and React Testing Library | 81 passed across 4 files                                                                                                                   |
-| V8 coverage                      | 91.90% statements, 89.30% branches, 88.37% functions, 93.24% lines                                                                         |
+| V8 coverage                      | 91.92% statements, 89.25% branches, 88.37% functions, 93.27% lines                                                                         |
 | Validation core                  | 98.60% line coverage                                                                                                                       |
-| Production build                 | Passed in 1.07 s for Vite bundling. JS 261.93 kB, 83.66 kB gzip. CSS 25.44 kB, 7.14 kB gzip                                                |
-| Chromium Playwright              | 13 passed in 20.2 s. No page errors, browser console errors, failing HTTP responses or external requests observed in the suite             |
+| Production build                 | Passed in 1.25 s for Vite bundling. JS 262.26 kB, 83.69 kB gzip. CSS 26.62 kB, 7.39 kB gzip                                                |
+| Chromium Playwright              | 15 passed in 23.7 s. No page errors, browser console errors, failing HTTP responses or external requests observed in the suite             |
 | Responsive checks                | 320, 375, 390, 768, 1024, 1440 and 1920 CSS pixels. No page or results panel overflow in tested states                                     |
 | Accessibility                    | Keyboard operation and dialog focus restoration tested. Automated axe scans passed on the tested entry, dark theme and mixed-results views |
 | Export                           | Downloaded and read actual all, filtered and invalid CSV files. Confirmed BOM, record counts, leading zeros and protected formula cells    |
@@ -48,7 +48,7 @@ The [benchmark](../scripts/benchmark.mjs) warms up on 2,000 rows and reports the
 |      10,000 |                69.515 |                 46.597 |
 |      50,000 |               317.701 |                204.267 |
 
-Chromium used a separate 50,000-unique-CIN workload. A Ctrl+V paste populated the editor. After cancellation and retry, the interval from submit through the animation frame after the first results appeared was **289.8 ms** on the recorded run. This excludes paste, cancellation and export. Only 25 results were mounted. The test navigated to page two, then searched for and found original line 50,000. See [decisions](decisions.md) for the initial large-text failure. These observations are environment-specific.
+Chromium used a separate 50,000-unique-CIN workload. A Ctrl+V paste populated the editor. After cancellation and retry, the interval from submit through the animation frame after the first results appeared was **478.2 ms** on the recorded run. This excludes paste, cancellation and export. Only 25 results were mounted. The test navigated to page two, then searched for and found original line 50,000. See [decisions](decisions.md) for the initial large-text failure. These observations are environment-specific.
 
 ## Personal demonstration checklist
 

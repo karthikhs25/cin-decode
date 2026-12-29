@@ -1,5 +1,5 @@
 import { useState, useId } from 'react'
-import { Braces, CircleAlert, TriangleAlert } from 'lucide-react'
+import { Braces, CircleAlert, Info, TriangleAlert } from 'lucide-react'
 import type { Field, ValidationResult } from '../types/validation'
 import { examples } from '../data/samples'
 import { validate } from '../core/processBatch'
@@ -95,17 +95,17 @@ function getParts(row: ValidationResult): Part[] {
 export function Breakdown({ row }: { row: ValidationResult }) {
   const hintId = useId()
   const [selected, setSelected] = useState<Field>()
-  const [hover, setHover] = useState<Field>()
+  const [preview, setPreview] = useState<Field>()
   const chars = Array.from(row.normalizedInput)
   const parts = getParts(row)
-  const active = parts.find((p) => p.field === (hover ?? selected))
-  const problem = active && row.issues.find((i) => i.field === active.field)
+  const active = preview ?? selected
   return (
     <div>
       <div
         className={`segments ${row.entityType === 'llp' ? 'llp' : ''}`}
         role="group"
         aria-label="Identifier segments"
+        onPointerLeave={() => setPreview(undefined)}
       >
         {parts.map((part) => {
           const { field, label, from, to, value } = part
@@ -117,12 +117,17 @@ export function Breakdown({ row }: { row: ValidationResult }) {
               className={`segment ${issue?.severity ?? ''}`}
               aria-label={`${chars.slice(from - 1, to).join('')} ${label} ${value ?? (issue?.severity === 'warning' ? 'Unrecognized' : 'Invalid')}`}
               aria-pressed={selected === field}
-              aria-describedby={active === part ? hintId : undefined}
-              onClick={() => setSelected(selected === field ? undefined : field)}
-              onFocus={() => setHover(field)}
-              onBlur={() => setHover(undefined)}
-              onMouseEnter={() => setHover(field)}
-              onMouseLeave={() => setHover(undefined)}
+              aria-describedby={active === field ? hintId : undefined}
+              data-active={active === field}
+              onClick={() => {
+                setSelected(selected === field ? undefined : field)
+                setPreview(undefined)
+              }}
+              onFocus={() => setPreview(field)}
+              onBlur={() => setPreview(undefined)}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== 'touch') setPreview(field)
+              }}
             >
               <span className="chunk">
                 {issue &&
@@ -141,16 +146,19 @@ export function Breakdown({ row }: { row: ValidationResult }) {
           )
         })}
       </div>
-      {active && (
-        <p id={hintId} className="part-hint" aria-live="polite">
-          <strong>
-            {active.from === active.to
-              ? `Position ${active.from}`
-              : `Positions ${active.from}–${active.to}`}
-          </strong>{' '}
-          · {problem?.message ?? active.hint}
-        </p>
-      )}
+      <div id={hintId} className="part-hint" aria-live="polite" aria-atomic="true">
+        <Info size={16} aria-hidden="true" />
+        <span aria-hidden={active !== undefined}>
+          Select a segment to see its position and meaning.
+        </span>
+        {parts.map(({ field, from, to, hint }) => (
+          <span key={field} aria-hidden={active !== field}>
+            <strong>{from === to ? `Position ${from}` : `Positions ${from}–${to}`}</strong>
+            {' · '}
+            {row.issues.find((issue) => issue.field === field)?.message ?? hint}
+          </span>
+        ))}
+      </div>
     </div>
   )
 }
