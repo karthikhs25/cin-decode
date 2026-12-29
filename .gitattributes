@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.png binary
+
+# Preserve the original bytes of conversation exports, including CRLF endings.
+ai-chats/**/*.md -text !eol
+ai-chats/README.md text eol=lf

@@ -114,8 +114,10 @@ For CSV imports choose **Text** for identifiers and code columns to keep leading
 
 [vercel.json](vercel.json) sets the Vite preset, build command (`npm run build`), output directory (`dist`) and security headers. The project builds from the repository root without environment variables.
 
-## Assessment handoff
+## AI-Assisted Development
 
-Codex assisted with research, implementation, testing and documentation. [Decision notes](docs/decisions.md) record assumptions and actual fixes. Export **all original AI conversations** with the chat application's export functionality. Place the genuine Markdown exports in `ai-chats/` for submission. Review them for private material before sharing. No conversation was reconstructed.
+ChatGPT helped research the identifier formats and prepare the project brief. Codex assisted with implementation, debugging, testing, documentation and deployment. The [AI conversation index](ai-chats/) links to both Markdown exports and explains their privacy redactions and limitations. The [decision notes](docs/decisions.md) explain specific design choices and fixes.
+
+## Assessment handoff
 
 For your personal demonstration, use the [short checklist](docs/testing.md#personal-demonstration-checklist).
