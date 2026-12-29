@@ -29,6 +29,8 @@
   --green: #12724d;
   --mint: #e9faf2;
   min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   color: var(--ink);
   background: var(--bg);
   font-family: var(--font-sans);
@@ -61,6 +63,9 @@
 .wrap {
   width: min(1104px, calc(100% - 96px));
   margin: auto;
+}
+main.wrap {
+  margin-block: 0 auto;
 }
 button,
 a,
@@ -509,26 +514,71 @@ textarea::placeholder {
   background: var(--subtle);
   padding: 10px 14px;
 }
-footer.wrap {
-  padding: 25px 1px 28px;
+.site-footer {
+  margin-top: 36px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 13px;
   line-height: 1.65;
 }
-.disclaimer {
-  max-width: 940px;
+.footer-bar,
+.footer-identity,
+.footer-brand,
+.footer-privacy,
+.footer-links {
+  display: flex;
+  align-items: center;
 }
-.foot-links {
-  margin-top: 20px;
-  padding-top: 13px;
-  border-top: 1px solid var(--border);
-  font-size: 12.5px;
+.footer-bar {
+  justify-content: space-between;
+  padding-block: 17px;
+  border-bottom: 1px solid var(--border);
 }
-.foot-links button,
-.foot-links a {
+.footer-brand {
+  gap: 8px;
+  color: var(--ink);
+  font-size: 17px;
+  letter-spacing: -0.6px;
+  font-weight: 700;
+}
+.footer-privacy {
+  gap: 6px;
+  margin-left: 18px;
+  padding-left: 18px;
+  border-left: 1px solid var(--border);
+  line-height: 18px;
+}
+.footer-privacy svg {
+  color: var(--green);
+}
+.footer-links {
+  gap: 28px;
+}
+.footer-links button,
+.footer-links a {
   font-size: 13px;
-  gap: 5px;
-  min-height: 34px;
+  min-height: 40px;
+}
+.footer-links a {
+  color: var(--blue);
+  gap: 4px;
+}
+.footer-notes {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 6%;
+  padding-block: 19px 26px;
+  text-wrap: pretty;
+}
+.footer-sources {
+  display: flex;
+  gap: 9px;
+  text-wrap: balance;
+}
+.footer-sources svg {
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 dialog {
   margin: auto;
@@ -767,9 +817,35 @@ body:has(dialog[open]) {
   .chunk::after {
     height: 8px;
   }
-  footer.wrap {
+  .site-footer {
+    margin-top: 24px;
+  }
+  .footer-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-block: 20px 6px;
+  }
+  .footer-identity,
+  .footer-links {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .footer-privacy {
+    border: 0;
+    margin: 0;
+    padding: 0;
     font-size: 12px;
-    padding-top: 18px;
+  }
+  .footer-links button,
+  .footer-links a {
+    min-height: 44px;
+  }
+  .footer-notes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-block: 16px 24px;
   }
   .modal-inner {
     padding: 18px;

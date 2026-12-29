@@ -81,10 +81,16 @@ test('empty input, keyboard navigation, guide, theme, privacy and reload', async
   await input(page).fill('AAA-1234')
   await page.reload()
   await expect(input(page)).toHaveValue('')
-  await expect(page.getByRole('link', { name: 'MCA website' })).toHaveAttribute(
+  const footer = page.getByRole('contentinfo')
+  await expect(page.locator('a[href*="github.com"]')).toHaveCount(0)
+  await expect(footer.getByRole('link', { name: 'MCA website' })).toHaveAttribute(
     'href',
     'https://www.mca.gov.in/',
   )
+  await footer.getByRole('button', { name: 'Privacy' }).click()
+  await expect(page.getByRole('dialog', { name: 'Privacy' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(footer.getByRole('button', { name: 'Privacy' })).toBeFocused()
 })
 test('single valid, single invalid, pasted HTML, stale results and explicit correction', async ({
   page,

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { BookOpen, ShieldCheck, Moon, Sun, ExternalLink, X, Info } from 'lucide-react'
+import { ArrowUpRight, BookOpen, ShieldCheck, Moon, Sun, X } from 'lucide-react'
 import { FormatGuide } from './Breakdown'
 
 type Panel = 'guide' | 'privacy'
@@ -104,31 +104,36 @@ export function InfoDialog({ view, close }: { view: Panel; close: () => void }) 
 
 export function Footer({ open }: { open: (view: Panel) => void }) {
   return (
-    <footer className="wrap">
-      <div className="disclaimer flex items-start gap-2.5">
-        <Info size={17} className="shrink-0 mt-0.5" />
-        <p>
-          This tool validates identifier formats and decodes the information they contain. Company
-          registration and current legal status must be verified through official MCA records.
-        </p>
-      </div>
-      <div className="foot-links flex flex-wrap items-center justify-between gap-3">
-        <span>
-          Reference sources include MCA records and the Annual Survey of Industries manual.
-        </span>
-        <div className="flex flex-wrap items-center gap-x-5">
-          <button onClick={() => open('privacy')}>Privacy</button>
-          <button onClick={() => open('guide')}>Format guide</button>
-          <a
-            href="https://github.com/karthikhs25/cin-decode"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub <ExternalLink size={13} />
-          </a>
-          <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">
-            MCA website <ExternalLink size={13} />
-          </a>
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-bar">
+          <div className="footer-identity">
+            <span className="footer-brand">
+              <img src="/favicon.svg" width="26" height="26" alt="" />
+              CIN Decode
+            </span>
+            <span className="footer-privacy">
+              <ShieldCheck size={16} aria-hidden="true" />
+              Processed locally
+            </span>
+          </div>
+          <div className="footer-links" role="group" aria-label="Footer links">
+            <button onClick={() => open('guide')}>Format guide</button>
+            <button onClick={() => open('privacy')}>Privacy</button>
+            <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">
+              MCA website <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <div className="footer-notes">
+          <p>
+            This tool validates identifier formats and decodes the information they contain. Company
+            registration and current legal status must be verified through official MCA records.
+          </p>
+          <p className="footer-sources">
+            <BookOpen size={16} aria-hidden="true" />
+            Based on MCA records and the Annual Survey of Industries manual.
+          </p>
         </div>
       </div>
     </footer>
