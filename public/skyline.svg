@@ -1,0 +1,48 @@
+<svg viewBox="0 0 422 148" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#dceaff"/><stop offset="1" stop-color="#f5f9ff"/></linearGradient>
+ <linearGradient id="sides" x2="0" y2="1"><stop stop-color="#aeceff"/><stop offset="1" stop-color="#e2eeff"/></linearGradient>
+ <linearGradient id="edges"><stop/><stop offset=".16" stop-color="white"/><stop offset=".9" stop-color="white"/><stop offset="1"/></linearGradient>
+ <mask id="fade"><path fill="url(#edges)" d="M0 0h422v148H0z"/></mask>
+ <pattern id="windows" width="5" height="7" patternUnits="userSpaceOnUse"><path stroke="#a7c6fc" stroke-width="2" d="M2 0v4"/></pattern>
+ <pattern id="floors" width="3" height="4.5" patternUnits="userSpaceOnUse"><path stroke="#93b7f7" stroke-width="1" d="M0 2h3"/></pattern>
+ <pattern id="lines" width="4" height="2" patternUnits="userSpaceOnUse"><path stroke="#94b8fa" d="M2 0v2"/></pattern>
+ <g id="tree" stroke="#8bb3f2" stroke-width=".85" fill="#e0efff"><path d="M0 0v-4C-10-2-9-12-6-14Q-3-27 3-20Q7-17 6-12C11-9 8-2 1-4V0"/><path d="M0-4v-12m0 8 4-4m-4 2-3-3"/></g>
+ <g id="tower" fill="#e0edff" stroke="#719fec" stroke-width="1"><path d="M0 0v-38h9V0M-1-38h11v-3H-1zm2-3v-7h7v7m-7-7q3.5-9 7 0m-3.5-5v-4"/><path d="M3-46v4m3-4v4M2-35v32m4-32v32M0-31h9"/></g>
+ <g id="gateway" stroke="#75a1ec" stroke-linejoin="round">
+ <path fill="#e8f2ff" d="M0 0v-37h7v5h10v-9h33v9h11v-5h8V0H46v-14Q45-24 34-27Q22-23 22-14V0Z"/>
+ <path d="M18-41q16-23 31 0M34-52v-7m-4 11 2-3m6 3-2-3M9-26h9M50-26h10"/>
+ <path stroke-width="2" d="M15-41h37M16-36h35M10-31h51"/>
+ <path d="M13 0v-16q3-7 6 0V0m30 0v-16q3-7 6 0V0M20 0v-14q0-11 14-15 14 4 14 15V0"/>
+ <path stroke-dasharray="1.5 2.5" stroke-width="3" d="M15-34h37"/>
+ <use href="#tower"/><use href="#tower" x="60"/>
+ </g>
+ </defs>
+ <g mask="url(#fade)" stroke-linejoin="round">
+ <g stroke="#c1d8fe" stroke-linecap="round"><path d="M68 60h22c1-9 11-11 17-7 2-14 26-15 30 0 5-3 11-1 13 7h17M92 66h42M279 39h17q5-9 13-5c6-13 24-10 27 1 6-1 8 0 10 4h26m-59 6h16M22 89h31m293-19h66"/></g>
+ <path stroke="#8fb3f3" stroke-linecap="round" stroke-width="1.4" d="M153 34q5 0 7 4 3-6 9-6m-30-6q3 0 5 3 1-4 6-5m199 36q4 0 6 3 2-5 7-5"/>
+ <path fill="#e3eeff" d="M0 148v-18h20v-13h13v-6h12V98h14v25h16V76h20v62h31V83h32V68h18V49h22v36h32V63h57V51h13v18h8v26h41v-9h23v24h12v-6h14v28h24v16Z"/>
+ <g stroke="#97baf6" fill="url(#mist)">
+ <path d="M106 148V81l12-16 15 9v74M118 65v83M145 148V84l20-7 12 6v65M165 77v71"/>
+ <path fill="url(#floors)" d="M120 77h12v71h-12zM148 85h15v63h-15z"/>
+ <path d="M184 148V45l21-7 17 6v104M205 38v110M188 43v-6l15-5 15 6v4m-13-10V17"/>
+ <path fill="url(#lines)" d="M187 48h15v100h-15z"/><path fill="url(#sides)" d="M207 42l13 4v102h-13z"/>
+ <path d="M211 47v101m4-100v100M174 148V96h23v52"/><path fill="url(#windows)" d="M178 100h15v48h-15z"/>
+ <path fill="url(#sides)" d="M233 148V43h5V32h4V21l18-6 15 6v11h4v11h5v105Z"/>
+ <path d="M242 21v127m18-133v133m15-127v127M247 19v-7l10-3v7m-3-6V2"/>
+ <path fill="url(#floors)" d="M244 25h14v123h-14z"/><path fill="url(#lines)" d="M263 25h10v123h-10z"/>
+ <path d="M215 148V75l24-10 9 9v74M239 65v83"/><path fill="url(#windows)" d="M219 77h17v71h-17z"/>
+ <path d="M292 148V81l19-9 10 5v71m-10-76v76M327 148V65l12-6 8 3v86M339 59v89"/>
+ <path fill="url(#floors)" d="M294 85h15v63h-15zM329 67h8v81h-8z"/>
+ <path d="M351 148v-44l13-6 9 4v46m-9-50v50"/>
+ </g>
+ <g stroke="#84acf3" stroke-width=".9">
+ <path fill="#f4f9ff" d="M0 128q83-11 213 0v4q-99-9-213 0Z"/>
+ <path d="m34 124 55-41-44 41m10 0 34-41-24 41m10 0 14-41 15 41m-15-41 25 41-25-41 36 41m-36-41 46 42-46-42 56 42m-23-1 31-28-21 28m8 0 13-28 12 29m-12-29 23 29-23-29 34 30"/>
+ <path fill="#dfedff" stroke-width="1.4" d="m82 148 6-71h2l6 71h-4l-3-47-3 47zm66 0 4-57h2l4 57h-3l-2-38-2 38Z"/>
+ <path d="M30 129v19m24-20v20m68-20v20m59-18v18M0 139l148-3m-128 7 130-3"/>
+ </g>
+ <use href="#tree" x="200" y="148"/><use href="#tree" x="218" y="148"/><use href="#tree" x="230" y="150"/><use href="#tree" x="340" y="150"/><use href="#tree" x="359" y="148"/><use href="#tree" x="377" y="148"/>
+ <use href="#gateway" x="251" y="148"/>
+ <path d="M48 147.5h354" stroke="#a4c6ff"/>
+ </g></svg>
