@@ -92,6 +92,24 @@ test('empty input, keyboard navigation, guide, theme, privacy and reload', async
   await page.keyboard.press('Escape')
   await expect(footer.getByRole('button', { name: 'Privacy' })).toBeFocused()
 })
+test('theme changes apply text and background colors together', async ({ page }) => {
+  for (const theme of ['dark', 'light']) {
+    const transitions = await button(page, `Use ${theme} theme`).evaluate(
+      async (toggle: HTMLButtonElement) => {
+        toggle.click()
+        // Inspect the first frame, before a short color fade can finish during an axe scan.
+        await new Promise(requestAnimationFrame)
+        return document
+          .getAnimations()
+          .filter((animation) => animation instanceof CSSTransition)
+          .map((animation) => animation.transitionProperty)
+          .filter((property) => property === 'color' || property === 'background-color')
+      },
+    )
+    await expect(page.locator('.app')).toHaveAttribute('data-theme', theme)
+    expect(transitions).toEqual([])
+  }
+})
 test('the inline guide stays still when the cursor crosses the gap from L to PLC', async ({
   page,
 }) => {

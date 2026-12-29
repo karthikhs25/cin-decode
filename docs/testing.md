@@ -26,13 +26,17 @@ Use `--with-deps` when installing Chromium on a fresh Linux CI runner. The Playw
 | Vitest and React Testing Library | 81 passed across 4 files                                                                                                                   |
 | V8 coverage                      | 91.92% statements, 89.25% branches, 88.37% functions, 93.27% lines                                                                         |
 | Validation core                  | 98.60% line coverage                                                                                                                       |
-| Production build                 | Passed in 1.25 s for Vite bundling. JS 262.26 kB, 83.69 kB gzip. CSS 26.62 kB, 7.39 kB gzip                                                |
-| Chromium Playwright              | 15 passed in 23.7 s. No page errors, browser console errors, failing HTTP responses or external requests observed in the suite             |
+| Production build                 | Passed. JS 262.26 kB, 83.69 kB gzip. CSS 26.58 kB, 7.38 kB gzip                                                                            |
+| Chromium Playwright              | 16 passed in 14.7 s. No page errors, browser console errors, failing HTTP responses or external requests observed in the suite             |
 | Responsive checks                | 320, 375, 390, 768, 1024, 1440 and 1920 CSS pixels. No page or results panel overflow in tested states                                     |
 | Accessibility                    | Keyboard operation and dialog focus restoration tested. Automated axe scans passed on the tested entry, dark theme and mixed-results views |
 | Export                           | Downloaded and read actual all, filtered and invalid CSV files. Confirmed BOM, record counts, leading zeros and protected formula cells    |
 
 The unit suites exercise all assessment identifiers, multiple simultaneous issues, warnings, Unicode, raw and normalized fields, duplicate references, mixed line endings, 250,000-character malformed content and abort behavior. Component tests include an injected processing exception and clipboard denial. End-to-end coverage includes stale input, guide interaction, sample data, sorting, clipboard copy and paste, CSV, page navigation, a reload and large batch cancellation.
+
+The selected CIN button briefly fell to 4.35:1 contrast during the theme transition. Text and background colors now switch together. A regression test checks the first frame in both directions. The axe scans still check the rendered themes.
+
+Tailwind excludes `ai-chats/` from class detection. With only that exclusion applied, the production stylesheet returned to its pre-export size of 26,622 bytes from 28,478 bytes.
 
 The [public Vercel site](https://cin-decode.vercel.app/) opened without a sign-in prompt. The built-in sample returned 6 valid formats, 2 invalid identifiers and 2 needing review across 10 rows. It also flagged 1 duplicate. Reloading the page cleared the sample.
 

@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 @import './results.css';
+@source not '../ai-chats';
+
 @font-face {
   font-family: Inter;
   src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
@@ -70,9 +72,8 @@ main.wrap {
 button,
 a,
 select {
+  /* Switch theme colors together so text stays legible on every frame. */
   transition:
-    background-color 0.15s,
-    color 0.15s,
     border-color 0.15s,
     box-shadow 0.15s;
 }
