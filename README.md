@@ -1,6 +1,6 @@
 # CIN Decode
 
-**Decode corporate identities in seconds.**
+**Decode corporate identities in seconds.** [Open the live checker](https://cin-decode.vercel.app/)
 
 CIN Decode helps compliance teams clean columns of Indian Corporate Identity Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs). It checks a mixed list on the user's device, points back to the original spreadsheet lines and explains which fields can be read from each code.
 
@@ -110,11 +110,9 @@ For CSV imports choose **Text** for identifiers and code columns to keep leading
 
 ## Vercel deployment
 
-1. In [Vercel Import](https://vercel.com/new/import) select the GitHub repository `karthikhs25/cin-decode` and use its root directory.
-2. Select Vite and Node.js 24.x. Use `npm ci` for installation, `npm run build` for the build and `dist` for output. No environment variables are required.
-3. Deploy from `main`. For a public demo check production access in a signed-out browser. Reload the root path and try a sample, a CSV download and a mobile viewport.
+[cin-decode.vercel.app](https://cin-decode.vercel.app/) tracks the `main` branch of [karthikhs25/cin-decode](https://github.com/karthikhs25/cin-decode). Push a commit or merge a pull request into `main` to trigger a production build. Vercel updates the same URL when the build succeeds.
 
-[vercel.json](vercel.json) supplies build settings and security headers. The app has one route at the root. See [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite). No live deployment URL is claimed.
+[vercel.json](vercel.json) sets the Vite preset, build command (`npm run build`), output directory (`dist`) and security headers. The project builds from the repository root without environment variables.
 
 ## Assessment handoff
 

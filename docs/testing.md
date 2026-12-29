@@ -34,7 +34,9 @@ Use `--with-deps` when installing Chromium on a fresh Linux CI runner. The Playw
 
 The unit suites exercise all assessment identifiers, multiple simultaneous issues, warnings, Unicode, raw and normalized fields, duplicate references, mixed line endings, 250,000-character malformed content and abort behavior. Component tests include an injected processing exception and clipboard denial. End-to-end coverage includes stale input, guide interaction, sample data, sorting, clipboard copy and paste, CSV, page navigation, a reload and large batch cancellation.
 
-Screenshots in [screenshots](screenshots/) were captured from Chromium with Playwright and inspected at desktop and mobile sizes. Only examples are shown. Validation took place locally. Viewport emulation cannot substitute for testing on physical phones, assistive technology or different engines. No manual screen-reader audit, Excel round-trip, Safari, Firefox or public Vercel smoke test was performed. Automated accessibility checks alone cannot establish full WCAG conformance.
+The [public Vercel site](https://cin-decode.vercel.app/) opened without a sign-in prompt. The built-in sample returned 6 valid formats, 2 invalid identifiers and 2 needing review across 10 rows. It also flagged 1 duplicate. Reloading the page cleared the sample.
+
+Screenshots in [screenshots](screenshots/) were captured locally from Chromium with Playwright and inspected at desktop and mobile sizes. Only examples are shown. Viewport emulation cannot substitute for testing on physical phones, assistive technology or different engines. No manual screen-reader audit, Excel round-trip, Safari or Firefox test was performed. Automated accessibility checks alone cannot establish full WCAG conformance.
 
 ## Performance
 
