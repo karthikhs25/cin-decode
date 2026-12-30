@@ -1,4 +1,6 @@
 import type { Detection } from '../types/validation.ts'
+import { llpinParts } from './validateLLPIN.ts'
+
 export function detectIdentifier(value: string): Detection {
   if (/^[LU][0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{6}$/.test(value)) return 'CIN'
   if (/^[A-Z]{3}-[0-9]{4}$/.test(value)) return 'LLPIN'
@@ -30,7 +32,8 @@ export function detectIdentifier(value: string): Detection {
   }
   if (
     value.length <= 18 &&
-    (/^[A-Z]{3}.\d{3,5}$/u.test(value) ||
+    (llpinParts.test(value) ||
+      /^[A-Z]{3}.\d{3,5}$/u.test(value) ||
       /^[A-Z]{3}\d{4}$/.test(value) ||
       /^[A-Z]{2,4}[-\p{Dash_Punctuation}\u2212]\d{1,6}$/u.test(value) ||
       /^.{3}-\d{4}$/u.test(value) ||

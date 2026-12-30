@@ -2,8 +2,42 @@ import type { Issue } from '../types/validation.ts'
 import { issue, unsupported } from './issues.ts'
 import { lengthOf } from './normalizeInput.ts'
 
+// Keep the separator and suffix separate even if the user repeats the hyphen or omits digits.
+export const llpinParts = /^[A-Z]{3}(-+)(\d*)$/
+
 export function validateLLPIN(value: string, issues: Issue[]) {
-  if (/^[A-Z]{3}-[0-9]{4}$/.test(value)) return { companyType: 'Limited Liability Partnership' }
+  const match = llpinParts.exec(value)
+  if (match) {
+    const hyphens = match[1]!
+    const digits = match[2]!
+    if (hyphens.length === 1 && digits.length === 4)
+      return { companyType: 'Limited Liability Partnership' }
+
+    const separatorEnd = 3 + hyphens.length
+    if (hyphens.length > 1) {
+      const message =
+        hyphens.length === 2
+          ? 'Remove the extra hyphen at position 5.'
+          : 'Remove the extra hyphens after position 4.'
+      const error = issue('separator', 'separator', message, 5, separatorEnd)
+      if (digits.length === 4) error.suggestion = value.slice(0, 4) + digits
+      issues.push(error)
+    }
+    if (!digits) {
+      issues.push(issue('digits', 'digits', 'Missing all four digits after the hyphen.'))
+    } else if (digits.length !== 4) {
+      issues.push(
+        issue(
+          'digits',
+          'digits',
+          `Expected exactly four digits after the hyphen. Found ${digits.length}.`,
+          separatorEnd + 1,
+          value.length,
+        ),
+      )
+    }
+    return {}
+  }
   const length = lengthOf(value)
   // Never offer a replacement that would discard a letter or a number.
   const separator = /^[A-Z]{3}([^\p{L}\p{N}])?(\d{4})$/u.exec(value)

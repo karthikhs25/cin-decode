@@ -30,6 +30,47 @@ it.each([
 ])('diagnoses %s', (value) => {
   expect(validate(value)).toMatchObject({ status: 'invalid', detection: 'LLPIN candidate' })
 })
+it.each([
+  ['AAA--1234', 'AAA-1234', 5],
+  [' abc---0007 ', 'ABC-0007', 6],
+] as const)('pinpoints extra hyphens in %s and preserves every digit', (value, suggestion, end) => {
+  const row = validate(value)
+  expect(row).toMatchObject({ status: 'invalid', detection: 'LLPIN candidate', entityType: 'llp' })
+  expect(row.issues).toContainEqual(
+    expect.objectContaining({
+      code: 'separator',
+      message: expect.stringMatching(/extra hyphen/i),
+      startPosition: 5,
+      endPosition: end,
+      suggestion,
+    }),
+  )
+  expect(validate(suggestion).status).toBe('valid')
+})
+it.each([
+  ['AAA-', /missing.*four digits/i],
+  ['ABC-1234567', /exactly four digits.*found 7/i],
+  ['ABC-123', /exactly four digits.*found 3/i],
+] as const)(
+  'explains the wrong digit count in %s without guessing a replacement',
+  (value, message) => {
+    const row = validate(value)
+    expect(row).toMatchObject({
+      status: 'invalid',
+      detection: 'LLPIN candidate',
+      entityType: 'llp',
+    })
+    expect(row.issues).toContainEqual(
+      expect.objectContaining({ code: 'digits', message: expect.stringMatching(message) }),
+    )
+    expect(row.issues.some((i) => i.suggestion)).toBe(false)
+  },
+)
+it('reports both extra hyphens and an incomplete suffix without offering a partial fix', () => {
+  const row = validate('AAA--12')
+  expect(row.issues.map((i) => i.code)).toEqual(expect.arrayContaining(['separator', 'digits']))
+  expect(row.issues.some((i) => i.suggestion)).toBe(false)
+})
 it.each(['', '12345678', 'QWERTYUI', 'dash-here', '<script>alert(1)</script>', 'A'.repeat(21)])(
   'treats %s as unknown',
   (value) => {
